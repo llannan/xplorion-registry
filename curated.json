@@ -2,6 +2,21 @@
   "schemaVersion": "1",
   "curated_by": "XPLORION",
   "description": "Skills reviewed and approved by XPLORION. Listed as category/name. Build step overrides author to 'XPLORION' for all entries listed here.",
-  "curated": [],
+  "curated": [
+    "cog/daily-brief",
+    "cog/write-a-post",
+    "cog/plan",
+    "cog/auto-research",
+    "cog/best-of-n",
+    "gstack/review",
+    "gstack/qa",
+    "gstack/ship",
+    "gstack/spec",
+    "gstack/office-hours",
+    "gbrain/capture",
+    "gbrain/brain-ingest-gate",
+    "gskills/briefing",
+    "gskills/daily-task-manager"
+  ],
   "updated": "2026-12-06T00:00:00Z"
 }

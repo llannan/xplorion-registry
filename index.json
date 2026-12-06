@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-06T19:46:47.262934+00:00",
+  "generated": "2026-12-06T22:19:45.633046+00:00",
   "count": 594,
   "entries": [
     {
@@ -11,7 +11,7 @@
       "version": null,
       "description": "Deep strategic research engine — decomposes questions into parallel research threads, spawns multiple agents, and synthesizes into actionable strategic analysis",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -22,7 +22,7 @@
       "checksum": "sha256:08f5f979ea10a2dcebd12a4ad1550b3f8072658f8ced85bf0f7f8529383ac624",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "best-of-n",
@@ -32,7 +32,7 @@
       "version": null,
       "description": "Selector stage before a verification gate - generate N candidates in parallel, pick the best with a pivot tournament of pairwise judgements, then gate the winner. For high-variance, non-mutating deliverables only",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -43,7 +43,7 @@
       "checksum": "sha256:8966da1587f414390b255b7e62d7573a5a88953d0cfee35f2906e33ebcd07192",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "blog-publish",
@@ -200,7 +200,7 @@
       "version": null,
       "description": "Generate personalized news intelligence with verified sources (7-day freshness requirement)",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -211,7 +211,7 @@
       "checksum": "sha256:ecd2fde49543b92f66ced1d6a1fc10dd174c117e38e72e29c7d4bc65cb0a1dad",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "daily-journal",
@@ -1145,7 +1145,7 @@
       "version": "1.0.0",
       "description": "Pre-write quality gate for content entering the brain. No raw copies: a bare cp/mv into the brain repo is a bug. Before any new page lands, resolve named entities registry-first (a vector score is a floor for prose, never a gate for named things), then run the read-the-top-hit dedup decision tree (clear-dup / plausible-dup / clear). Owns dedup; delegates enrichment to the shipped ingestion skills. Routing convention, not an operation-boundary enforcement.\n",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -1156,7 +1156,7 @@
       "checksum": "sha256:02fd61539397d08530ca5fe55affc5bb53a41fc0015cc8ab9d719d2ac985de27",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "brain-link-discipline",
@@ -1292,7 +1292,7 @@
       "version": null,
       "description": "Save any thought or content into the brain via one CLI command. The single human-facing entrypoint that replaces \"put_page vs commit-then-sync vs autopilot-wait\" with one command that just works.",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -1303,7 +1303,7 @@
       "checksum": "sha256:1871ade07b947940cd09a198f442029015d1c69b7e15e405dc5885fc5591852c",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "chat-connectors",
@@ -3035,7 +3035,7 @@
       "version": "1.3.0",
       "description": "Compile daily briefing with meeting context, active deals, and citation tracking",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -3046,7 +3046,7 @@
       "checksum": "sha256:8ee267adbf7c3d51a8656eddbe22fb563c43c56c21badebafa6cd88448a3427f",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "browser-use",
@@ -3539,7 +3539,7 @@
       "version": "2.0.0",
       "description": "Task lifecycle management with stable task IDs. Add, complete, defer, remove,\nand review tasks with deterministic action routing and fail-closed ambiguity\nhandling. Maintains a running task list as a brain page.\n",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -3550,7 +3550,7 @@
       "checksum": "sha256:e977c6b82099a7a9e417b90799749410690ee79466de285c96f968f5ede3411f",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "daily-task-prep",
@@ -6017,7 +6017,7 @@
       "version": "2.0.0",
       "description": "YC Office Hours — two modes. Use for: brainstorm this, is this worth building. (gstack)",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -6028,7 +6028,7 @@
       "checksum": "sha256:181440315bc4fccca00e6010de4f24484085d82ab8712a47496403de584e6e56",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "open-gstack-browser",
@@ -6206,7 +6206,7 @@
       "version": "2.0.0",
       "description": "Use when you test the site, API or CLI and fix bugs. Use for: qa test this, find bugs on site, test the site. (gstack)",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -6217,7 +6217,7 @@
       "checksum": "sha256:9acc28395d5fe45b894017434eee519f82df146f2ecc4635761f8036d4ebaf95",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "qa-only",
@@ -6269,7 +6269,7 @@
       "version": "1.0.0",
       "description": "Use when you review a diff before it lands: local changes, a branch or a PR. Use for: review my changes, look over my diff, review this pr. (gstack)",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -6280,7 +6280,7 @@
       "checksum": "sha256:40123c16e9eda8fb0b0eda11e5420350aa6d2f9b4834b77b52a72e7cc692d376",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "runaway-stopper",
@@ -6416,7 +6416,7 @@
       "version": "0.1.0",
       "description": "Turn vague intent into a precise, executable spec in five phases. Use for: spec this out, file an issue, write up a ticket. (gstack)",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -6427,7 +6427,7 @@
       "checksum": "sha256:d2995200ba18c9923dbdc450cda28803d6574f6324ab70d075a984ba30c0bf39",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "sync-gbrain",
