@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-06T22:19:45.633046+00:00",
+  "generated": "2026-12-06T22:27:26.312888+00:00",
   "count": 594,
   "entries": [
     {
@@ -53,7 +53,7 @@
       "version": null,
       "description": "Write and publish a post to your own static blog end to end: content checklist (embedded links, optional TL;DR), per-post ASCII art, an agent-readable markdown twin, deploy, and social distribution. Use when you say \"write a blog post\", \"publish this to my blog\", or \"push this post to socials\".\n",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -64,7 +64,7 @@
       "checksum": "sha256:e024ec933acc494f2bd43cb35d32347afa3a2f3f7a88761dcc2b2ff700ac4aa7",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "braindump",
@@ -137,7 +137,7 @@
       "version": null,
       "description": "Autonomous content pipeline - scout announcements in your field, triage by trend momentum and personal angle, produce posts/blogs/videos in your voice with ledger-based dedup, hard volume caps, and screenshot-verified publishing",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -148,7 +148,7 @@
       "checksum": "sha256:e3b164a1ee677f20615b5817579eb208a90e74b7ef657d16c932ef7e2c381c94",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "context-audit",
@@ -5723,7 +5723,7 @@
       "version": "1.0.0",
       "description": "Ship it: merge the base, run tests, review the diff, bump VERSION and CHANGELOG, push and create a PR. Use for: ship it, create a pr, push to main. (gstack)",
       "tags": [],
-      "author": null,
+      "author": "XPLORION",
       "source_author": null,
       "license": null,
       "source": null,
@@ -5734,7 +5734,7 @@
       "checksum": "sha256:427ffb6a7a791cda2d0da388d54f6f9493648d1b4971a6b49a40dba3a1a4d5f5",
       "compatibility": null,
       "acceptsFunding": false,
-      "curated": false
+      "curated": true
     },
     {
       "id": "gstack-upgrade",
