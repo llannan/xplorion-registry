@@ -35,7 +35,7 @@ from _common import (  # noqa: E402
 
 SCHEMA_VERSION = "1"
 CURATED_PATH = REPO_ROOT / "curated.json"
-CURATED_BY = "Xplorion"
+CURATED_BY = "XPLORION"
 
 
 def load_curated() -> set[str]:
