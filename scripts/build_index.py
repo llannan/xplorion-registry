@@ -34,6 +34,19 @@ from _common import (  # noqa: E402
 )
 
 SCHEMA_VERSION = "1"
+CURATED_PATH = REPO_ROOT / "curated.json"
+CURATED_BY = "Xplorion"
+
+
+def load_curated() -> set[str]:
+    """Load the set of curated skill IDs (format: category/name)."""
+    if not CURATED_PATH.exists():
+        return set()
+    try:
+        data = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
+        return set(data.get("curated", []))
+    except (json.JSONDecodeError, KeyError):
+        return set()
 
 
 def rel(path: Path) -> str:
@@ -50,7 +63,7 @@ def file_checksum(path: Path) -> str:
     return "sha256:" + __import__("hashlib").sha256(path.read_bytes()).hexdigest()
 
 
-def skill_entry(skill_md: Path) -> dict | None:
+def skill_entry(skill_md: Path, curated: set[str]) -> dict | None:
     folder = skill_md.parent
     try:
         fm = parse_frontmatter(skill_md)
@@ -59,8 +72,11 @@ def skill_entry(skill_md: Path) -> dict | None:
     meta = hermes_meta(fm)
     parts = folder.relative_to(SKILLS_DIR).parts
     category = parts[0] if parts else folder.name  # source name = category
+    skill_id = f"{category}/{fm.get('name') or folder.name}"
+    is_curated = skill_id in curated
     icon = find_icon(folder)
     funding = meta.get("funding") or {}
+    original_author = author_name(fm.get("author"))
     return {
         "id": fm.get("name") or folder.name,
         "type": "skill",
@@ -69,7 +85,8 @@ def skill_entry(skill_md: Path) -> dict | None:
         "version": str(fm.get("version")) if fm.get("version") else None,
         "description": fm.get("description", ""),
         "tags": meta.get("tags") or [],
-        "author": author_name(fm.get("author")),
+        "author": CURATED_BY if is_curated else original_author,
+        "source_author": original_author if is_curated and original_author != CURATED_BY else None,
         "license": fm.get("license"),
         "source": meta.get("source") or fm.get("source"),
         "platforms": fm.get("platforms") or [],
@@ -79,6 +96,7 @@ def skill_entry(skill_md: Path) -> dict | None:
         "checksum": folder_checksum(folder),
         "compatibility": meta.get("compatibility"),
         "acceptsFunding": bool(funding.get("address")),
+        "curated": is_curated,
     }
 
 
@@ -123,10 +141,14 @@ def model_provider_entry(provider_path: Path) -> dict | None:
 
 
 def main() -> int:
+    curated = load_curated()
+    if curated:
+        print(f"Loaded {len(curated)} curated skills (author → {CURATED_BY})")
+
     entries: list[dict] = []
 
     for skill_md in iter_skill_files():
-        e = skill_entry(skill_md)
+        e = skill_entry(skill_md, curated)
         if e:
             entries.append(e)
     for type_name, manifest_path in iter_manifest_files():
@@ -189,7 +211,8 @@ def main() -> int:
 
     by_type = ", ".join(f"{t}={n}" for t, n in sorted(type_counter.items()))
     n_skill_cats = sum(len(b["categories"]) for b in types_block)
-    print(f"Wrote index.json ({len(entries)} entries: {by_type or 'none'})")
+    n_curated = sum(1 for e in entries if e.get("curated"))
+    print(f"Wrote index.json ({len(entries)} entries: {by_type or 'none'}, {n_curated} curated)")
     print(f"Wrote categories.json ({n_skill_cats} skill categories)")
     print(f"Wrote models.json ({len(providers)} providers, {model_count} models)")
     return 0
