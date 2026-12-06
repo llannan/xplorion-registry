@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1",
+  "generated": "2026-12-06T17:32:13.525718+00:00",
+  "types": [
+    {
+      "type": "skill",
+      "count": 594,
+      "categories": [
+        {
+          "name": "cog",
+          "count": 48
+        },
+        {
+          "name": "gbrain",
+          "count": 76
+        },
+        {
+          "name": "gskills",
+          "count": 126
+        },
+        {
+          "name": "gstack",
+          "count": 61
+        },
+        {
+          "name": "hermes",
+          "count": 283
+        }
+      ]
+    }
+  ]
+}

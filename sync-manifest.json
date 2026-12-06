@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1",
+  "generated": "2026-12-06T17:30:37.426650+00:00",
+  "total_skills": 595,
+  "sources": [
+    {
+      "name": "gstack",
+      "repo": "https://github.com/garrytan/gstack.git",
+      "commit": "9195b07f604d05094b75288294fd92a462bd0643",
+      "skills_added": 61,
+      "skills_removed": 0,
+      "removed_names": [],
+      "synced_at": "2026-12-06T17:29:40.460205+00:00"
+    },
+    {
+      "name": "gbrain",
+      "repo": "https://github.com/garrytan/gbrain.git",
+      "commit": "bd4d7bb384867837e87a01699d3abc0babf48aee",
+      "skills_added": 76,
+      "skills_removed": 0,
+      "removed_names": [],
+      "synced_at": "2026-12-06T17:30:08.875124+00:00"
+    },
+    {
+      "name": "gskills",
+      "repo": "https://github.com/garrytan/gskills.git",
+      "commit": "435f35b4e096d9625d4228790628df6e8206e8ca",
+      "skills_added": 126,
+      "skills_removed": 0,
+      "removed_names": [],
+      "synced_at": "2026-12-06T17:30:14.145109+00:00"
+    },
+    {
+      "name": "cog",
+      "repo": "https://github.com/huytieu/COG-second-brain.git",
+      "commit": "4c9320544113a2b50413c624e7ae3eccd0bd656b",
+      "skills_added": 49,
+      "skills_removed": 0,
+      "removed_names": [],
+      "synced_at": "2026-12-06T17:30:15.778650+00:00"
+    },
+    {
+      "name": "hermes",
+      "repo": "https://github.com/hermesonehq/hermes-registry.git",
+      "commit": "055336c74bfe9e554f73a7ec8bbb622b4e88e0fb",
+      "skills_added": 283,
+      "skills_removed": 0,
+      "removed_names": [],
+      "synced_at": "2026-12-06T17:30:25.511858+00:00"
+    }
+  ]
+}
