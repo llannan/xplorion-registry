@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-06T22:27:26.312888+00:00",
+  "generated": "2026-12-07T17:57:09.568542+00:00",
   "types": [
     {
       "type": "skill",
-      "count": 594,
+      "count": 599,
       "categories": [
         {
           "name": "cog",
@@ -16,11 +16,11 @@
         },
         {
           "name": "gskills",
-          "count": 126
+          "count": 129
         },
         {
           "name": "gstack",
-          "count": 61
+          "count": 63
         },
         {
           "name": "hermes",
