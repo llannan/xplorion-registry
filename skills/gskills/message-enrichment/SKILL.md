@@ -24,6 +24,17 @@ proactive: session-start
 pin-line: Triage who is waiting in the user's inbox and draft a reply for each; never send.
 level: 3
 audience: owner
+credentials:
+  - provider: google
+    kind: oauth2
+    scopes:
+      - gmail:readonly
+      - calendar:readonly
+    mutating: false
+    offline_capable: false
+    optional: true
+    via: gbrain_connector
+    env_fallback: null
 ---
 
 # Message triage
@@ -124,3 +135,8 @@ emails; mute those senders?"
   word; `gbrain loops drop` cannot be undone, so ask first.
 - Private details from one person's thread never go into a draft to someone
   else.
+
+## Hardening notes
+
+- **Added flags and spoof resistance:** `scripts/body-signals.mjs` supports `--help` and parses raw headers strictly (ignoring untrusted or spoofed `Authentication-Results` lines unless from a verified local boundary) alongside structural body signals to distinguish personal messages from bulk campaigns.
+- **Draft-only boundary:** Keep owner-only brain context separate from drafted reply text so private notes never leak into a reply, and never send messages directly.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-07T17:57:09.568542+00:00",
+  "generated": "2026-12-08T17:29:11.233198+00:00",
   "count": 599,
   "entries": [
     {
@@ -1016,8 +1016,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "academic-verify",
-      "version": "0.1.0",
-      "description": "Verify a research claim or academic citation by tracing it through publication → methodology → raw data → independent replication. Routes through perplexity-research for the actual web lookup, then formats results as a citation-checked brain page. Use when a book/article/conversation cites a study and you want to confirm the claim is real, replicated, and accurately characterized.",
+      "version": "0.2.0",
+      "description": "Verify a research claim or academic citation by tracing it through\npublication, methodology, raw data, retractions/corrigenda, and independent\nreplication. Routes paid web lookup with explicit user consent, checks the\nbrain first, and optionally files a citation-checked concept page.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1027,7 +1027,7 @@
       "path": "skills/gbrain/academic-verify",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:a442c1534c42b3f28f8f37c6817b49ef0f306786ac8b30fadcf12f3ce8be32af",
+      "checksum": "sha256:1429c7a7c337f1ba810a85a1239da6a52a0d36e241949c1cf53f1613a15cc1e0",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1058,8 +1058,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "article-enrichment",
-      "version": "0.1.0",
-      "description": "Transform raw article text dumps in the brain into structured pages with executive summary, verbatim quotes, key insights, why-it-matters, and cross-references. Replaces walls-of-text with quotable, actionable brain pages.",
+      "version": "0.2.0",
+      "description": "Transform existing raw scraped article text dumps in GBrain (`media/articles/`\nor `sources/articles/`) into structured pages with an executive summary,\ndeterministically verified verbatim quotes, key insights, why-it-matters,\nand cross-references, preserving the raw source in a collapsed `<details>`\nblock. Not for whole-publication feed ingestion (use blog-ingest), entity\nprofile enrichment (use enrich), cross-linking already-clean articles (use\npost-ingestion-enrichment), full multi-stage pipelines (use\nbrain-enrichment-pipeline), or audio/video transcription (use\nmedia-enrichment).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1069,7 +1069,7 @@
       "path": "skills/gbrain/article-enrichment",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0e3692e53cb5aef4511ddae9c6d3e7c5f6f4e0fd8dcaae30be502072eab048a8",
+      "checksum": "sha256:74e04a1c519f12d3e28804fee2c9fdd6ba3ac9a2df13a22740b30bd9e481074c",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1079,8 +1079,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "ask-user",
-      "version": "1.0.0",
-      "description": "Reusable pattern for presenting the user with explicit choices and gating\nexecution until they respond. Used by other skills when a decision point\nrequires human input before proceeding. Platform-agnostic — works on\nTelegram (inline buttons), Discord, CLI, or any agent with a message tool.\n",
+      "version": "1.2.0",
+      "description": "Reusable pattern for presenting the user with explicit choices and gating\nexecution until they respond. Used by other skills whenever a decision,\nmutation, paid call, or external disclosure requires human input before\nproceeding. Platform-agnostic across Telegram, Discord, Slack, OpenClaw,\nand CLI.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1090,7 +1090,7 @@
       "path": "skills/gbrain/ask-user",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0d1144d9f40dbbc45fba311ed5edc11ec59799f41c70f356701e8f7f2dacb38f",
+      "checksum": "sha256:7817c0854b0870fe27750b512ddce8ebcb70ff5d71cb42f2115fa4f22bce0a48",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1100,8 +1100,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "blog-ingest",
-      "version": "1.0.0",
-      "description": "Feed and whole-publication ingestion: turn an entire blog, newsletter, or\nRSS/Atom archive into brain source pages. Covers feed discovery, pagination\nwalking, normalization to a common article shape, canonical-URL dedup,\nidempotent re-runs, 429 pacing, and empty-husk repair. This is the\nPUBLICATION-scope skill — a single article URL routes to idea-ingest\ninstead. Per-article enrichment hands off to the brain-ingest-gate skill;\npublic posts only (gated content is skipped, never worked around).\n",
+      "version": "1.1.0",
+      "description": "Feed and whole-publication ingestion: turn an entire public blog, newsletter\narchive, or RSS/Atom feed into GBrain source pages. Covers public-only feed\ndiscovery, loop-safe pagination, normalization to a common article shape,\ncanonical-URL dedup, idempotent re-runs, 429 pacing, and safe empty-husk\nhandling. Publication-scope only — not for enriching raw dumps already in the\nbrain (use article-enrichment), single newsletter emails (use\nnewsletter-crawler), offline HTML archival snapshots (use web-archive), or\ncustom multi-stage corpus pipelines (use bulk-ingestion). Public posts only;\ngated content is skipped.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1111,7 +1111,7 @@
       "path": "skills/gbrain/blog-ingest",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:c137b395e564442fffebcab5c2e2067207e2d9f4ac3f5805c2557f87804f00fc",
+      "checksum": "sha256:0b0d520be87db909d49a2e1dd772d768c5f9ad42ed74683a6f1b4f8411f28d78",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1174,7 +1174,7 @@
       "path": "skills/gbrain/brain-link-discipline",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:b8c022e0e8d95e4e2489434afe10dc9e775799960b02375407d6704e69f47760",
+      "checksum": "sha256:268f6225f4d49e90e36b591f5baac2aad2a746dfee50d8e43166a745e24fde5c",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1205,8 +1205,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "brain-pdf",
-      "version": "0.1.0",
-      "description": "Generate a publication-quality PDF from any brain page via the gstack make-pdf binary. Strips private sections the way gbrain publish does, sanitizes emoji, applies running headers and page numbers. Brain page is always the source of truth; PDF is a rendering.",
+      "version": "0.2.0",
+      "description": "Render an existing GBrain page to a publication-quality PDF using gstack's\n`make-pdf` binary. Fetches the authoritative page from GBrain, strips private\nsections via `gbrain publish --markdown`, sanitizes unmapped emoji without\ndropping CJK or math symbols, keeps private temp files cleaned up, and leaves\nthe brain page as source of truth. Not for exporting a full brain archive zip\n(use brain-export), importing a PDF into GBrain (use pdf-ingest), sharing web\nHTML (use publish), or converting arbitrary local Markdown files (use\nrender-pdf).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1216,7 +1216,7 @@
       "path": "skills/gbrain/brain-pdf",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ab07328f3ac068a291b9ac61fe805bc615bc3b5ae830bcd1ea1deb5d331253ab",
+      "checksum": "sha256:1c9526acc0b14a4577a277a275b84609e93102a1537f8e582e8c065c83756ba6",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1247,8 +1247,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "briefing",
-      "version": "1.3.0",
-      "description": "Compile daily briefing with meeting context, active deals, and citation tracking",
+      "version": "1.4.0",
+      "description": "Compile the owner's daily brain briefing: recent brain delta and recall,\nhigh-salience signals and anomalies, brain health bands, open loops waiting\non the owner, and today's meetings with verified attendee context and\ncitations.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1258,7 +1258,7 @@
       "path": "skills/gbrain/briefing",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:eb923bb2af563236f7756abd843be6afbd17b2802a4cc2cf1f602c5c6cf69efc",
+      "checksum": "sha256:116a25b405f4027133c352591afa91b30a24924f7d13088db0a0cb6163a9c53a",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1268,8 +1268,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "bulk-ingestion",
-      "version": "1.0.0",
-      "description": "End-to-end discipline for turning any large data source (audio libraries,\nemail takeouts, document corpora, chat exports, API dumps) into brain pages\nat scale. The lifecycle spine: SCHEMA → ACCESS → TRIAL → EVALUATE → IMPROVE\n→ CODIFY → TEST → SKILLIFY → BULK → MONITOR. State is tracked in a durable\nJSON manifest (see MANIFEST-PATTERN.md) so any crash, session boundary, or\nsubagent fan-out resumes from ground truth instead of memory.\n",
+      "version": "1.1.0",
+      "description": "End-to-end discipline for turning a large, enumerable data corpus (audio\nlibraries, document corpora, API dumps, structured exports) into GBrain pages\nat scale using a durable JSON ingestion tracker (MANIFEST-PATTERN.md): SCHEMA\n-> ACCESS -> TRIAL -> EVALUATE -> IMPROVE -> CODIFY -> TEST -> SKILLIFY ->\nBULK -> MONITOR. Uses pre-partitioned worker shards and ground-truth output\nverification so restarts never duplicate work. Not for whole-blog RSS feeds\n(use blog-ingest), messy personal folder/Takeout crawling (use\nfile-archive-ingestion), or choosing triage vs deep model tiers (use\ntwo-tier-extraction).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1279,7 +1279,7 @@
       "path": "skills/gbrain/bulk-ingestion",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ae250ca400a6496380ed0eb6b9f446aaaa25f8be60f8f0e6a505b068ba273c2a",
+      "checksum": "sha256:aec3ab4fd5d62c51ec173dfcfbf9ae4ae814a856aa49538140a85a3d7e009b71",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1300,7 +1300,7 @@
       "path": "skills/gbrain/capture",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1871ade07b947940cd09a198f442029015d1c69b7e15e405dc5885fc5591852c",
+      "checksum": "sha256:441e474046773160635eaceb60d26d8ccda856ef51459880dd8b0cab2fc55fc5",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": true
@@ -1353,7 +1353,7 @@
       "category": "gbrain",
       "name": "citation-graph-ingest",
       "version": "1.0.0",
-      "description": "Build a TYPED citation/reference graph over an ingested corpus — not just\nembeddings. Flat similarity retrieval cannot tell you that document A\n*overrules* B, *distinguishes* C, or *relies_on* D. This skill extracts every\ninter-document reference, classifies the edge TYPE with LLM judgment, and\nwrites first-class typed edges via `gbrain link`, so `gbrain graph-query\n--type` can walk the argument (\"everything this brief relies on, minus\nanything overruled since\"). Every cite-heavy corpus is the same shape: law,\nacademic papers, patents, regulatory filings, a book's bibliography.\n",
+      "description": "Build a typed, provenance-tagged citation graph over a corpus already archived\nin GBrain: inspect the source's effective schema-pack link verbs, propose any\nneeded pack fork/verbs and directed edges (overrules, distinguishes,\nrelies_on, extends, refutes, supersedes, cites) with verbatim quote evidence\nand confidence, write approved edges via CLI or MCP, and verify with a\nmulti-hop walk. Mutates links (and managed-mode links fences on source pages)\nonly after approval. Not for read-only graph viewing (query / gbrain\ngraph-query), untyped mention link backfill (maintain), archiving new\ndocuments (research-compendium), checking factual truth (fact-check), or\nfixing inline citation formatting (citation-fixer).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1363,7 +1363,7 @@
       "path": "skills/gbrain/citation-graph-ingest",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:bee8df71fec5655837772d0f03d5b236e6ad953f0f94142dd6c3a69d57eeb817",
+      "checksum": "sha256:59278f68f579e40688274658844989e77a232e97f34077015a2d4857ef783c72",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1373,8 +1373,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "cold-start",
-      "version": "1.0.0",
-      "description": "Day-one data bootstrapping for a new brain. Sequences the highest-leverage\ndata sources to go from empty brain to useful brain in one session. The\nagent never holds raw OAuth tokens or API keys: Google data comes through\ngbrain's own connector, an offline export, or a host's credential gateway.\nCovers Gmail import, calendar sync, contacts seeding, X/Twitter archive,\nconversation imports, and file archives.\nUse when a user has just finished gbrain setup and asks \"now what?\"\n",
+      "version": "2.1.0",
+      "description": "Guided, privacy-first day-one bootstrap to populate a fresh personal GBrain\nfrom contacts, calendar, email, AI conversations, X archive, local files, and\nmeeting transcripts without exposing raw credentials. Use after gbrain setup\nfor a personal import; not for shared company repos (migrate), team\nsanitization (company-brainify), or webhooks (webhook-transforms).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1384,7 +1384,7 @@
       "path": "skills/gbrain/cold-start",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1e312261c03960b35d4f4d9d19bb3f9654a9256b969d7e385349bb0d00b0b054",
+      "checksum": "sha256:d37fc91dacb80fc2738326757f4e77f3a9d9bd45d121aaa06e3ac2c311e56526",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1394,8 +1394,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "company-brainify",
-      "version": "1.0.0",
-      "description": "Extract a sanitized shared team/company brain from a personal brain. Strips internal ratings, compensation, performance assessments, retention and political dynamics from pages, takes, and facts across the full scan scope (people, companies, meetings, dailies, cross-references — not just people/), verifies with grep + retrieval passes, and purges sensitive git history behind the data-loss-gate confirmation card. Also runs as a report-only re-audit on an existing shared brain.\n",
+      "version": "2.1.0",
+      "description": "Audit or sanitize a GBrain into a safe shared company/team brain by stripping\ncompensation, equity, performance assessments, retention risks, candid\nopinions, private PII, and git history before onboarding teammates. Supports\nthree explicit modes: report-only audit, fresh sanitized export to a new team\nrepo, or in-place remediation + history purge of an existing shared repo.\nUse when preparing or auditing a shared team brain. Not for connecting an\nalready-clean company repo (use migrate), sharing a single page (use publish),\nor standalone file deletion (use data-loss-gate).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1405,7 +1405,7 @@
       "path": "skills/gbrain/company-brainify",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:783ef3ce0ab52e11fa05128878cd81e40c2426f22fd1ccefa19e77a991839b4b",
+      "checksum": "sha256:d690e1c61fd37a585286d2c3f1536479e503e2a324bb7300f05768c3e3728b93",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1457,8 +1457,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "conversation-archive",
-      "version": "1.0.0",
-      "description": "Import AI-assistant chat exports (ChatGPT, Claude, Perplexity) and agent session transcripts into the brain as one dated page per conversation under conversations/, validate each page against the native conversation parser, extract facts via the native conversation-facts flow, and keep the archive gap-free with a detect-and-backfill loop. Then answer archive questions: \"when did I first discuss X\", trace how an idea evolved across past conversations, pull a specific thread.\n",
+      "version": "2.0.0",
+      "description": "Import and archive exported AI conversation histories (ChatGPT, Claude,\nGemini, Cursor) and local agent session logs (Claude Code, Codex, OpenClaw)\ninto GBrain under conversations/ for durable search and historical lookup.\nSupports GBrain's native transcript importer (search copies) and manual\nverbatim conversion with full pre-write secret/PII redaction, personal-vs-\nshared brain checks, canary extraction receipt verification, and staged\nwave imports.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1468,7 +1468,7 @@
       "path": "skills/gbrain/conversation-archive",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:d7f2b5696c575f577e934b48eea76d33162d7be58bb5fb06cdd73d6397b2dd0e",
+      "checksum": "sha256:b5caf6a4c3e139f3a211e8601bece03cbbfe2ee7e702a3e4c46ab674a4ba9f31",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1489,7 +1489,7 @@
       "path": "skills/gbrain/correction-pipeline",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:fabc135e9879970c3f459cf516b2772d65c5866f85f6aa06418fbbad655eb2f4",
+      "checksum": "sha256:05561dea3aa9eb8b64236b17048f07f6ccf300aa61b1ef3af5433f2d6352a3a6",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1541,8 +1541,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "daily-task-manager",
-      "version": "2.0.0",
-      "description": "Task lifecycle management with stable task IDs. Add, complete, defer, remove,\nand review tasks with deterministic action routing and fail-closed ambiguity\nhandling. Maintains a running task list as a brain page.\n",
+      "version": "2.1.0",
+      "description": "Task lifecycle management with stable task IDs on ops/tasks. Add, complete,\ndefer, reprioritize, remove, and view tasks with deterministic action routing,\nfail-closed ambiguity handling, optimistic concurrency, and zero deletions.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1552,7 +1552,7 @@
       "path": "skills/gbrain/daily-task-manager",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:d0e8e1647c2e867124f6894facdfd8f791708e17d8b5c18a510d2940c8754e5f",
+      "checksum": "sha256:1b585b72b140cf9ead0cbce59b407d0c3365293ef5e6d7c6b07c4d7e87bfa66e",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1562,8 +1562,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "daily-task-prep",
-      "version": "1.0.0",
-      "description": "Morning preparation. Calendar lookahead, meeting context loading, open threads\nfrom yesterday, active task review. Extends briefing with actionable prep.\n",
+      "version": "1.2.0",
+      "description": "Morning preparation for the owner: today's calendar lookahead with verified\nattendee context, open threads carried over from yesterday, and active\nP0/P1/overdue/resuming priorities so the owner starts the day with\none actionable plan.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1573,7 +1573,7 @@
       "path": "skills/gbrain/daily-task-prep",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:5d75358946744a98ed72cebb3fc032392f099b5bfeeea25fa4378464636594c1",
+      "checksum": "sha256:9b8a74aa71f4f5d4bdf2a5675ff439f421c0a533958d15d4d64f50d835de5bfe",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1678,7 +1678,7 @@
       "path": "skills/gbrain/eiirp",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:4115fdf8c8c033094dfe0a88738cfc2df889ccf31efb79217f209d177f08e996",
+      "checksum": "sha256:6868c05f54b90aab8aab36604f33526fcc6959c7120720bd0326cf5b9a18bb16",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1710,7 +1710,7 @@
       "category": "gbrain",
       "name": "fact-check",
       "version": "1.0.0",
-      "description": "Systematic claim-by-claim verification for any content before it ships.\nModeled on professional fact-checking desks (The New Yorker, ProPublica,\nIFCN standards): extract every verifiable claim, check each against live\ncitable sources (never training data), assign a 6-level confidence status,\napply corrections, and produce a scored pass/fail report. Includes a\ndata-derived-claims gate for outputs produced FROM the brain or a database:\nPRODUCER ≠ VERIFIER (re-derive each claim via a different query path) and\nAFFILIATION ≠ AUTHORSHIP (person→thing claims resolve through typed edges),\nwith delivery hard-blocked on unsupported claims.\n",
+      "description": "Verify every factual claim, number, date, quote, citation, and attribution in\na document, report, article, or compendium before shipping: check brain\nsources first (keyword-first to protect private names), verify data-derived\nnumbers and claims-ledger verbatim spans, and cross-check public claims\nagainst primary sources using a 6-level confidence rubric and an exhaustive\nPASS/BLOCKED gate. Read-only report by default; applies edits only when\nexplicitly approved. Not for single-study academic methodology/replication\ntracing (academic-verify), building citation edges (citation-graph-ingest),\nrepairing inline citation syntax (citation-fixer), second-model editorial\ncritique (cross-modal-review), or fresh web delta sweeps\n(perplexity-research).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1720,7 +1720,7 @@
       "path": "skills/gbrain/fact-check",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:85802df270196e4d8acdf08393b1237a50e4ea2a389f324dc84d33b6a48f01fd",
+      "checksum": "sha256:ce9bc05e396c91b3dec79cf159429f963081c19cf66f9b596e860ef9dbe4b5d1",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1846,7 +1846,7 @@
       "path": "skills/gbrain/idea-ingest",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0f89e5a8d91fa71b7abfc5c2f8c750e7b65aae44d462d558ca67794ae335365d",
+      "checksum": "sha256:3d8582fad100a44f7de362f557c49513fd47e7837d5d31aa1040648db2b46d17",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1888,7 +1888,7 @@
       "path": "skills/gbrain/ingest",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:5dd0d429eeb616e38b847f1941268fe97012f0d1aa955d66f225f83ea876a6c4",
+      "checksum": "sha256:0bbe3507b4267f7c36a05bb9b2137fd8e82d73583b13d7426deb33e8e19de288",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1972,7 +1972,7 @@
       "path": "skills/gbrain/media-ingest",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:16cae187eef1f430f8139638062afc264a0d31c6a608edaceec8215948c48688",
+      "checksum": "sha256:bb7ed031e72bfba1fa2fd002192e768314da887e101892a7490403f8e6cc5512",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -1982,8 +1982,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "meeting-ingestion",
-      "version": "2.2.0",
-      "description": "Ingest meeting transcripts from ANY meeting recorder into brain pages with\nattendee enrichment, entity propagation, and timeline merge. One unified\npipeline: normalize the source into a standard transcript record, split\nmulti-meeting recordings, resolve speakers by evidence, create the page,\npass every surprising claim through the consistency check (transcript +\nbrain + plausibility), enrich every entity, then run the verification\nchecklist — substance AND sequence. A meeting is NOT fully ingested until\nthe enrich skill has processed every entity AND the verification checklist\npasses, including the sequence verify (PASS or explicit user waive).\n",
+      "version": "3.0.0",
+      "description": "File a new meeting record into GBrain from a supplied transcript, audio\nrecording, or structured notes: creates the clean meeting page under\nmeetings/ (plus a verbatim transcript sidecar under sources/meetings/ when a\ntranscript exists), resolves attendees and organizations against existing\npages, updates approved entity pages, and adds a timeline entry. Enforces\npre-save verification, explicit consent for paid transcription and background\nextraction, and deterministic idempotent commits.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -1993,7 +1993,7 @@
       "path": "skills/gbrain/meeting-ingestion",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:8d2648d9177fba5d2946b52dfb2c99ad8545c4f255b22d47430b449841094703",
+      "checksum": "sha256:501cfb0ad293db1481bcf464ff4fbd6f91ddd6346fcb3f12d908795cd1a57224",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2045,8 +2045,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "perplexity-research",
-      "version": "0.1.0",
-      "description": "Brain-augmented web research. Asks Perplexity about a topic, with a short summary of what the brain already knows, and returns what is NEW with citations. Sends page content only after the user agrees. Use for current-state checks and freshness deltas on topics. NOT for simple URL fetches (use web_fetch) or brain-only queries (use gbrain query).",
+      "version": "1.0.0",
+      "description": "Run delta-focused live web research against your existing GBrain knowledge\nbaseline: run a keyword-first GBrain check to establish what you already\nknow, preview the sanitized query and paid provider call for approval, fetch\nonly new developments via direct Perplexity Agent API (/v1/agent) or hosted\nGBrain perplexityResearch, return a cited chat delta, and optionally save to\nresearch/<slug> tagged external_untrusted (tool_output). Not for searching\nonly existing brain notes (query), structured recurring trackers or email\nextraction (data-research), verifying existing draft claims (fact-check), or\nbuilding a multi-source archived compendium folder (research-compendium).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -2056,7 +2056,7 @@
       "path": "skills/gbrain/perplexity-research",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:29c04e8fa7a41a273b0600ca1d4df9a894233af2bb1a623d76bf5a9e34c1cddf",
+      "checksum": "sha256:44b9ff584d99efd6587de2017d0ec79b7dcd1f052aa52ccdf4c60481169a8a20",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2193,7 +2193,7 @@
       "category": "gbrain",
       "name": "research-compendium",
       "version": "1.0.0",
-      "description": "Deep-research a topic end to end and produce a permanent, reusable knowledge asset: archive every primary source verbatim (gated by the user's privacy/retention posture), write one 1:1 summary per source, then synthesize a single self-contained compendium page. Depth is a dial (base synthesis → grounded primaries → books + counter-canon → saturation), each level an idempotent superset of the one below. Distinct from data-research (structured trackers) and perplexity-research (web deltas): this produces prose knowledge synthesis backed by an archived source corpus.\n",
+      "description": "Build a deep, multi-source research compendium folder in GBrain\n(research/<topic-slug>/): archive primary sources under strict copyright\nretention tiers, maintain a revision-bound claims-ledger verified by\nfact-check, synthesize a durable compendium with cross-angle insight passes,\nand run cross-modal-review / gbrain eval cross-modal on deep runs\n(compendium++ and up). Not for quick single-query web deltas\n(perplexity-research), structured recurring trackers or email extraction\n(data-research), verifying an existing draft alone (fact-check), or exporting\na completed page to PDF (brain-pdf).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -2203,7 +2203,7 @@
       "path": "skills/gbrain/research-compendium",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:bb3208a6a54fbcaa04956838e96d87d693f7d405496cc1ce117d077e74f76a86",
+      "checksum": "sha256:eeb3e16422cfd25616ee887e687f3a130d6f1471aebd1fee736c24a3d893b33f",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2549,8 +2549,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "two-tier-extraction",
-      "version": "1.0.0",
-      "description": "Tiered LLM extraction pattern for large corpus processing (email archives,\ndocument dumps, transcript libraries). A utility-tier model triages and\nclassifies at speed; the reasoning tier does the default deep read; the\ndeep tier is the escalation for the highest-value content. Prevents\nspending deep-tier money on noise while ensuring the important content\ngets the best eyes. A deterministic privacy wall runs before any LLM call.\n",
+      "version": "1.1.0",
+      "description": "Tiered LLM extraction pattern for large corpus ingestion (email archives,\ndocument dumps, transcript libraries): deterministic pre-LLM privacy wall,\nlocal-or-utility triage, reasoning-tier default read, and deep-tier escalation\nonly for highest-value items. Cuts cost while keeping depth on important\nmaterial. Not for general coding-agent model selection, whole-blog feed\ningestion (use blog-ingest), end-to-end pipeline lifecycle/manifests alone\n(use bulk-ingestion), or post-ingestion backlink weaving (use\npost-ingestion-enrichment).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -2560,7 +2560,7 @@
       "path": "skills/gbrain/two-tier-extraction",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:3ef73686b9670d426a89fcb0b6599138f4c9fb8a1009e911d8b6a827250824ce",
+      "checksum": "sha256:1b14d196d708594457bddbb47d29537d9c5990b822f1e082ad9da9fc3c3b3ca5",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2570,8 +2570,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "voice-note-ingest",
-      "version": "0.1.0",
-      "description": "Ingest a voice note with exact-phrasing preservation (never paraphrased). Routes content to originals/, concepts/, people/, companies/, ideas/, personal/, or voice-notes/ based on a decision tree. The user's exact words are the signal.",
+      "version": "2.0.0",
+      "description": "File a solo voice note or personal audio memo into GBrain (transcribing\nlocally or via an approved transcriber first when given audio): redacts\nunapproved secrets/PII, checks personal-vs-shared brain visibility, routes\neach note to the right GBrain destination (ideas, concepts, people,\ncompanies, personal, or standalone voice note with Hosted folder fallback),\ndeduplicates on source_id, and reads back every write.\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -2581,7 +2581,7 @@
       "path": "skills/gbrain/voice-note-ingest",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:90b6f93af27a0d77e95a033374383e814989ea6a82888f25430bc5adcaa0347e",
+      "checksum": "sha256:4ed75ef0de7044b43880e23560665b3a3cd1a513c67274bd175d91e0d1da771c",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2591,8 +2591,8 @@
       "type": "skill",
       "category": "gbrain",
       "name": "webhook-transforms",
-      "version": "1.0.0",
-      "description": "Generic framework for converting external events (SMS, meetings, social mentions)\ninto brain-ingestible signals. Define a transform function, register a webhook URL,\nand incoming events get processed through the brain pipeline.\n",
+      "version": "2.1.0",
+      "description": "Build and run authenticated, idempotent inbound webhook transforms that\nconvert external HTTP events (social mentions, inbound SMS, custom JSON\nwebhooks) into sanitized GBrain pages and timeline entries. Use when setting\nup inbound webhook ingestion into GBrain. Not for outbound webhook alerts,\ngeneric non-GBrain app endpoints, or full meeting transcript ingestion\n(delegate meeting webhooks to meeting-ingestion).\n",
       "tags": [],
       "author": null,
       "source_author": null,
@@ -2602,7 +2602,7 @@
       "path": "skills/gbrain/webhook-transforms",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:8551b4528060e6a5080f1f45b69a23425d747ed4dd2aecaa967bda2897ab4070",
+      "checksum": "sha256:c75f3a517c72e8bd2b99dc61fbc01eb7008fa4f5fa3e431dd63acce2c9c53522",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2665,7 +2665,7 @@
       "path": "skills/gskills/archive-data",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:31ca4814fd2dae3703818777cad7acde1a8c2643db8cf125140412a47226948f",
+      "checksum": "sha256:2380dcbe4264e6dbd6693c02c21181d3851e09980d195db8b7a112b4c1c535b5",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2707,7 +2707,7 @@
       "path": "skills/gskills/asi-open-source",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1aea5d8a36bf3c46a55d4a8e441d6f131e9cbeef24fd034036ddb102e33ece89",
+      "checksum": "sha256:da7c6c13b8abaac3a8ac9ba9572ae0375d86f0a8c449be97a920356a01ce5fc9",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2770,7 +2770,7 @@
       "path": "skills/gskills/audience-track-planning",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ef5722430e80659b6a187c034964bcfdf9856b2df9602ef3756a2bc50e189c36",
+      "checksum": "sha256:e11fb831d0c4fed93b310951e80bf462da06484daaa43779d3276430fdcf52f5",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2875,7 +2875,7 @@
       "path": "skills/gskills/book-mirror",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:2ef3c158089b7b58e8f358e918143f671ab4bcb1a086e72a34606c72c5591318",
+      "checksum": "sha256:b06653eadcb74f74b27c0e16ace3599e57b28930ff702a03dcf00c5902c387c1",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2896,7 +2896,7 @@
       "path": "skills/gskills/book-mirror-synthesis",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1a947bf4852330838f1e19d351da85eae2fa43d447f1d663607bce7da46f6917",
+      "checksum": "sha256:57c937ad75086ddf3423beae6487d8790848dd9e446413834b686b08063a32ec",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2917,7 +2917,7 @@
       "path": "skills/gskills/brain-enrichment-pipeline",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:a42a3053c6f14dac1a350a5945d66424acc406b2db8fa45fe7da33603367a569",
+      "checksum": "sha256:a63d8e290fa9c4108f9094a28a39798a1c4ebd863e9e40030a5bee69f7b5e75b",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2938,7 +2938,7 @@
       "path": "skills/gskills/brain-export",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:f548c9f19d1388b2dff66eb9fb83aee6b14f29ba39d30efe8216a262e1b49d1b",
+      "checksum": "sha256:e3da7fcfedd7941a7ba77bf643cc1e2c807e26ed509d1e25fa3d35b65815e7df",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2959,7 +2959,7 @@
       "path": "skills/gskills/brain-image-embed",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:9bb230c4660ab3171592e98406e29390e6a5f25767c6a9f34a85b9d7bf09a602",
+      "checksum": "sha256:e2af801ea275e92734653f143bade60fdc8271a6f878a05e4326e105d5846335",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -2980,7 +2980,7 @@
       "path": "skills/gskills/brain-librarian",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:4f7af546c530497a677e829bcbb7fe243710378c343b0db17fd250677f37d0a5",
+      "checksum": "sha256:05f393585b810b241f8d32d9865dd88b6229bf2fe7e561f3225fec90c1dca12b",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3022,7 +3022,7 @@
       "path": "skills/gskills/brain-plan",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:12cccd3fb5e03a681cc494797ce4b947c6d71e31b51894077e853d2468ccadb3",
+      "checksum": "sha256:4828c133a143806877de570b812c287e36ee17e4c6dcdcb2ad8d157c6b486d6f",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3043,7 +3043,7 @@
       "path": "skills/gskills/brain-storage",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:9acbc231ab4a0ada067fed64848170f74f820cb40a60df78a7479a39e7dc7e98",
+      "checksum": "sha256:e7109ec11b220fa9d9309646ce7a852d509be4d6a6217c253d0dd451dd3a541d",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3064,7 +3064,7 @@
       "path": "skills/gskills/brainstorm-lsd",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:a16a01feb285b5f22eb15aae89c4b576ab9e52bed58ca84e1eefbb3eb43bcdd2",
+      "checksum": "sha256:dd26d29a3d054e2584a94fffe28b6461bf1d929a8e51dcdcb864a545f7b9ac2d",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3106,7 +3106,7 @@
       "path": "skills/gskills/browser-use",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:927178d3dca7ffb55c5c41f2c25a202cb97c915b92105623f3ac86b99822c48e",
+      "checksum": "sha256:a829e52a5668cf142373a17ac4a33e586ef49ad759cb9dc8244fa21d33985255",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3148,7 +3148,7 @@
       "path": "skills/gskills/business-hours-lookup",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:7a6fe213ae3da29c6b76386bc8253f1670ee281c57d1360650b9dcce9ba8bbca",
+      "checksum": "sha256:6c5a85899d7abc80e229122453f951b7c37e165b6c13a8797dea009411b85f25",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3169,7 +3169,7 @@
       "path": "skills/gskills/catch-up",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ef1b5ee4f8abbeab01fc073cef207a54afd11b4984617fc0adbeb40cf350322d",
+      "checksum": "sha256:d103ef62944dbc7a9091f13189609da94b54e7c09883512c0f033a6b80e307cc",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3190,7 +3190,7 @@
       "path": "skills/gskills/citation-gate",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:dee18667dae403bb11653eeff19bb677ff7da26d1ec3dda844513206419425ed",
+      "checksum": "sha256:acdb0496f7efdbe1c81035150d89cc90152c1f1e67686230bd8555f6d2a3fc62",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3232,7 +3232,7 @@
       "path": "skills/gskills/code-pr",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:aad0cd21c906ab9407a6f291ad5613857d82d84ffb70a7e289bfaef1d4ee3f1b",
+      "checksum": "sha256:b170adcaf83f05fd11b6ee8d320caaa7c45d6b49832c5eb4d700d5292e4eb8fb",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3253,7 +3253,7 @@
       "path": "skills/gskills/codex-gbrain-access",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:c79e83089f440495937c8b86bbff2e81f7fdf406d2db069e9d1f6d3556f26159",
+      "checksum": "sha256:95396b968215d54601cfaceda7414b48a815ece4e23556560cec05411b34bdc4",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3295,7 +3295,7 @@
       "path": "skills/gskills/comedy-punch-up",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:fd027dcb700dce8bdb0f91dc7cf9365327203c0bdec6d72711ae95d2d04c8fa8",
+      "checksum": "sha256:c7b2000502ef8b322038331ac1ee108605197fcc6aa5db7ba6fd8900c0a97af3",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3421,7 +3421,7 @@
       "path": "skills/gskills/context-now",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:77d63f8014057fe859cc7c0ae820b6291f45577384e4cc629fbcbf57b46e3d04",
+      "checksum": "sha256:2aa4f8d57e8cde72d6018bbc928e5bcd009460dbb50f217603a2f3f3eac7e791",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3568,7 +3568,7 @@
       "path": "skills/gskills/cross-modal-eval",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:a6d751e502525ec6b7c83362d28ee424dc99d96dc7c4d539a5fbc873f26c84c7",
+      "checksum": "sha256:e4b9fae39190e1ae9ff8b6d1fa0071a0178688e5f022c8275a44f334ed2dd0af",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3694,7 +3694,7 @@
       "path": "skills/gskills/essay-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:76ef017b551a52250599226cc40bb9cce718093421d35a815c0d3157687244a3",
+      "checksum": "sha256:5e6c2953183f843c5497ab7a7262ba6d64b00750ca44045b69731e436768eece",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3715,7 +3715,7 @@
       "path": "skills/gskills/exa",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:07315fcead7e0576a449a4ca5be0ad57da447c3a89d0c81ecd5b2c5fffc9579b",
+      "checksum": "sha256:01d24c6318ef9a55aa28c5fe329129f999b2ff3d395281c445b6a642bb9d897e",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3757,7 +3757,7 @@
       "path": "skills/gskills/exec-output-discipline",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:201f9eadf87e4877f4d5edd3246dd323694d0e0bd4b56f3e04b0526741295084",
+      "checksum": "sha256:65a28689379eb2c676bb76fcfd1c11616750f272656e211d030e0293ba8d7190",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3820,7 +3820,7 @@
       "path": "skills/gskills/festival-guide",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:b2dc4ec52c5116345036e7e3252c37f8696e817a789ade5affb927033cd72b23",
+      "checksum": "sha256:e0ad581b9e1cac2ed0b3315146ec0207418f639c31e514751e965e213773a20a",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3841,7 +3841,7 @@
       "path": "skills/gskills/file-archive-ingestion",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1a2ea4552a73791c770b027589210829b66c196ea89a95c874e343e452104734",
+      "checksum": "sha256:293289a0c2163399c138e04ebd78beb92ad5cfaee93e8e37f53cdd00b88f8ba2",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3862,7 +3862,7 @@
       "path": "skills/gskills/firecrawl",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:5b10623a62eda2c1291fccd62f0358ee57dc0384c081200c04dc1cd7bce28461",
+      "checksum": "sha256:abffcba28205ad3b1397732470c1b47e2661c1db3190976d4e22f31cd3d6f529",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3925,7 +3925,7 @@
       "path": "skills/gskills/hackathon-eval",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:d33d826e45d5914dc47d784ceb9cee5d66e1544d0439feb26e9d36989c0537a7",
+      "checksum": "sha256:2a0d2a57d26e46cc45f4d2ab50f4525c09a52ab52bb997c8720fe278a2d37cfa",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -3988,7 +3988,7 @@
       "path": "skills/gskills/interview-prep",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:2c26543331a9222484b01a7455ae77b103c9e7c6bf2c5d761dcbc28d353c564c",
+      "checksum": "sha256:08f69317b674b0938fa71e40e4a2b8643349343e6891899fc7bb27d40e5f2b82",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4030,7 +4030,7 @@
       "path": "skills/gskills/launch-video",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:5e6c9ce307a6cceeff3c1919926e934fbeb90ec023e101242eb830b9a18f3b84",
+      "checksum": "sha256:f36f7a42eb95520f79bd205de3fe636eb8c7b8e63fb258275a1bf1a3367c31e3",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4093,7 +4093,7 @@
       "path": "skills/gskills/live-state-check",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:400d5bc62d76d752f1bb249360bc3040e0f21f38e425cc329f6f9aa80c5749ce",
+      "checksum": "sha256:8b2054c12614c11a8d9fadffab9e81b7b131d45b8530b44711f02c662024aef9",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4198,7 +4198,7 @@
       "path": "skills/gskills/meeting-feedback-loop",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:e4d8f25fa4267e5bc509dc97b143c66ee4b5fcb3951805c79fd422edd0424829",
+      "checksum": "sha256:cf9ffc74f804413fd68fb15747356e2a4fbd309806d158b3f3e2591de5c44f7d",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4219,7 +4219,7 @@
       "path": "skills/gskills/meeting-gold-standard",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:b3623525fb5a46111d8fb26e871cbfa80840db07d5e8f2a58526f59b66c98397",
+      "checksum": "sha256:d3b0c18c33205abd98627a7c479f9bb7d1e79fbe0f38ae58c3a9377cf5bcb6ab",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4261,7 +4261,7 @@
       "path": "skills/gskills/meeting-signal-pass",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:50c8e9d509dc7218a1a7854d2529fbfc7de25d9ef9bdb6d956be6ec04aada462",
+      "checksum": "sha256:89219ed364717a1bc0e644b19d833f56b39816d71f0016320a2f9d164e99c43d",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4282,7 +4282,7 @@
       "path": "skills/gskills/message-enrichment",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:84bf1186b2d53194b16f7dbf2d105f8b7a0fb34430f33c3cb1a4930cdb211d93",
+      "checksum": "sha256:07c97502638a96f2d043eee3f3f078a58f881e25d241c987ef7a89fcc2a62ae5",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4303,7 +4303,7 @@
       "path": "skills/gskills/missed-message-recovery",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:b322be7b4c078884b2669565dfd2c5246884110e6ccae9e09d984ff9b8b7c429",
+      "checksum": "sha256:9fd42b0420d4b7600a17e7ece4db643ef0dfa872567e13d786750256b717657a",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4324,7 +4324,7 @@
       "path": "skills/gskills/model-bakeoff",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:57d933f592d4acf62702a476376dbcf1701574b5bab09192e44146db337449ad",
+      "checksum": "sha256:ac303dedb5a1134e05b05ca1693adee09974353179173f959a8336194a8c8678",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4345,7 +4345,7 @@
       "path": "skills/gskills/newsletter-crawler",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:7ef08fd448d670c9f2d03098ae6042b7abd70a62d7d1bd191c059c2359a9b8a9",
+      "checksum": "sha256:8892654baafcd264454d69c63855e488741b630551f68a11459dbb5a41f06840",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4366,7 +4366,7 @@
       "path": "skills/gskills/oss-radar-compendium",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:41edc32395648120a5fb7fa2ad7a96fb97c0bff3a286d04bc7b5b82851135b2f",
+      "checksum": "sha256:e039016cb1a26670547986608ce2587ef9a441242131601ac475559f04a3f010",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4387,7 +4387,7 @@
       "path": "skills/gskills/outbound-link-unwrap",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:2bd51762055e762c4041a95dd3d99f53aab957b68123acfe3bd339b2031f64df",
+      "checksum": "sha256:29471000da126257c02e42de356f01f61a73ee31dcf8bfad88536017a30f9d6c",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4513,7 +4513,7 @@
       "path": "skills/gskills/post-ingestion-enrichment",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:10ea9b6e1ffc2b0bec2ba913bb3638f28af4fd490a51b00ff1815e8f951afe1a",
+      "checksum": "sha256:84d4c9a6c62cb8f489e328c0a44df68a019d0874d7530f4c6ae885ba4ba6d030",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4534,7 +4534,7 @@
       "path": "skills/gskills/precap",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ac50f57e6a947aaaefc08ecc53adf458dbfe8551cc2a3aa6617b4ef56c7d4f1f",
+      "checksum": "sha256:fc3785e90a37d54a076e2e67ba9087e6879b2efd296ac0d2ffe502ea3257f914",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4555,7 +4555,7 @@
       "path": "skills/gskills/progressive-batch",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:8925a51d5dcaf6ba26071136f67d5600860895dff4b7a3d423600a7026101b45",
+      "checksum": "sha256:df7e00a476b0310ce10a769a677272c7937f8c62d67144c6974781443e2a81d7",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4618,7 +4618,7 @@
       "path": "skills/gskills/recall",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:6de1fd82e04e4ff732e0eb3a9ae4755bcbce5f1e7024f21bceafd5281f0ef7aa",
+      "checksum": "sha256:d506be8bf8e619fae0ecf16868703086d782a94a63b60a4bfd16a12a6f9d8900",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4702,7 +4702,7 @@
       "path": "skills/gskills/regex-discipline",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:62621dee54a89f746261cc2b3d88b25c5492c8b2be1ccd6d12eb85e9d37671e1",
+      "checksum": "sha256:3b5811035907803d030a26577ffff4c0266028b00fb03b1c93719a0a9e11408e",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4807,7 +4807,7 @@
       "path": "skills/gskills/resolve-dont-report-gaps",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:3605f46bbc0149c534f803aa4a086cf194e6e77271655e28b1c4255e13177684",
+      "checksum": "sha256:586581189172b20aac2594791d5c6a1d7bbcaa9fe6c9d5d0794a5504f0191e7a",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4828,7 +4828,7 @@
       "path": "skills/gskills/restore-data",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:07582dd267c90c0816b9681c8b32fe57719441dbea6b58c0408e9e937a98ccd4",
+      "checksum": "sha256:08bc2d74676884c38a535bb585f334cd53c50eb894efa40a61b6d0b629e12cbb",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4870,7 +4870,7 @@
       "path": "skills/gskills/screenshot-eval",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:f52d4bca42b2212e1b539fc7503886fecc4cdffdcde8266e9c79386387d999b3",
+      "checksum": "sha256:571a770322a7daa1a4a298658f104642939883edc68fb5cccf120ee382fbc0c7",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4933,7 +4933,7 @@
       "path": "skills/gskills/slack-scan",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ec4fa203fe5ebd61a0b4300cf673d2824c78fe980d3d63a41c66665ee12d5f9c",
+      "checksum": "sha256:39901f736458592c01155c94df74091f08f686776be6998dd4bfc88d6eb96a11",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4954,7 +4954,7 @@
       "path": "skills/gskills/stage-interview-prep",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:04197055f9a2a4596c730fe8a99bf5004c23a7a14617fc4c7c77807693d825d2",
+      "checksum": "sha256:072ac93d03dd76c522acdd3130361d5a32dd94d2aa3788675bce5b5adf1be6de",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -4975,7 +4975,7 @@
       "path": "skills/gskills/supabase-hybrid-connections",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:63813094e71e5b088d48d812fef233cb105d9ad4bd3fabea7f508c64e7aba12a",
+      "checksum": "sha256:eafbe99e420598165ebaceaa353839c920ba5b1d18510704bf0c375ae3d59528",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5017,7 +5017,7 @@
       "path": "skills/gskills/task-hygiene",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:c8088308a2cefdafc5b46de4c72182178ed77a16663dd8f2e66b32ecede87531",
+      "checksum": "sha256:6e39ad1e7c59df0cd33507fec9ba74d262abdff70e6b224a407242e25ec7a8f7",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5038,7 +5038,7 @@
       "path": "skills/gskills/techmeme",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ce15ac56f86528220fa6d50375ef07ccf225f7cbdb3e6f70215c00f7ea4fe87b",
+      "checksum": "sha256:f7e16d3cd9b7ee8f6cfb65d5e0bf45df8e2c319ca2d531b580b9da02253a2abf",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5080,7 +5080,7 @@
       "path": "skills/gskills/tool-loop-breaker",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:83c807323c098e6f428346a2e708d9ac930fa146fef046ad77533bc03a01e37a",
+      "checksum": "sha256:d95af8230be055358c1b400268bfc8beeba32bb37bef0e244b20e78720d49e49",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5101,7 +5101,7 @@
       "path": "skills/gskills/transcribe",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0df8f796bc7d982189b920427b9b148f2749684e4efaac38ced3629030339730",
+      "checksum": "sha256:62afc8e46c75579fb9bbcc40e6004aeb6fa304ee0a9573fd28e1d9a4324788d0",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5122,7 +5122,7 @@
       "path": "skills/gskills/tweet-media-analysis",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:bec742609705975766110f0a0effd081688f44137a0081a8bb500690186fdbcc",
+      "checksum": "sha256:f462b8983f47a268b9adec41d6326e8ff7f59d39d5531d3e3e04b13e302ed085",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5164,7 +5164,7 @@
       "path": "skills/gskills/upstream-skill-sync",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:71deb3dcd1b1f6233fbcd2af771da579684bc243f1072bc99d0f38b1f94d3e09",
+      "checksum": "sha256:d0bbe7528427a4b4dc115bc1611f9b8d8208c8f570eb040d8e06c359e8c2d865",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5206,7 +5206,7 @@
       "path": "skills/gskills/video-clip",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:c8b8c32c6a93b58c853e92aa6aa71bc0ad3803961acef6f6f2e7235d40891462",
+      "checksum": "sha256:1d1ef4424e33bd5b56309c50edcb9fc64e40e9f97f1ec99c80f25d7d89c2f870",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5227,7 +5227,7 @@
       "path": "skills/gskills/visual-design-eval",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:cc8315b0bdf85d69d45d6ed8fbfdd1bb775aecb7193fb9f787166c9f6dc940f4",
+      "checksum": "sha256:e1999d6c6329fc8ae2db4e01a58b6eab46e7b8cf9e863098d3bde7996bc0db70",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5269,7 +5269,7 @@
       "path": "skills/gskills/web-archive",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:e56c74ab7eb1db267c375d67029bf7ce3ad8d90aab74ad20be0c50215eb06a35",
+      "checksum": "sha256:3e8e54846103ed576dc27a10e202c6bb33f98ae5d6db4ef22e3f45278b11a21f",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5290,7 +5290,7 @@
       "path": "skills/gskills/web-screenshot",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:f5d1fa9e8c2444b074ba7ee7fc7eab9571690488b5541284836eaefeed6d0965",
+      "checksum": "sha256:fa9f611ab0b8a356da95f100f3d0932ed3638916d90e132338ed3b2bacdff93c",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5332,7 +5332,7 @@
       "path": "skills/gstack/autoplan",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:2d77d64d81c9baeb7b4d96d9555a7de84b8c7e9da86100f86ebf2bb7e9024fbf",
+      "checksum": "sha256:a131a78fded6968ab3834bcfd4cbbf1db174fcea4a9c64530d8c7ce8253075a7",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5353,7 +5353,7 @@
       "path": "skills/gstack/browse",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:b8f1ba3a5fe4c3bde30c673be8cdfd03dce89bac23e8973b695a5139a7748d55",
+      "checksum": "sha256:a152574aded3a90bde6174624c32283b01fac9832b8482317bf9557854d3467f",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5374,7 +5374,7 @@
       "path": "skills/gstack/build-check",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ffa94bafbb6911041444ad16a9aca0c83ce7824e115053100e20700cfbd10e28",
+      "checksum": "sha256:92b6a8e6288342b4ab094950ec93a69edafd6bae66567b33a7356e1c82381d94",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5395,7 +5395,7 @@
       "path": "skills/gstack/canary",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:6ac9230b66eb04995db1ba3c894ead1256d4afea70d6b43e85033e0aa1bc1a99",
+      "checksum": "sha256:581f3d3397761bd2f88a45f6d3d1d1f7d1bf37247a10b79e5c69696ff70da4dc",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5416,7 +5416,7 @@
       "path": "skills/gstack/captain",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:581c84bd929d8b8e37897c3d1f70ca77992e999b15e31546c4f486dce237f89a",
+      "checksum": "sha256:091c6a78e14942d13a0644abc6c0902aae21283e628af02adc31fab61f8f7c2a",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5458,7 +5458,7 @@
       "path": "skills/gstack/ci-audit",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:e9e8edb516ff7e5ed2a4f5535494aae684fc26023bd72d851ac35b40691ba3ca",
+      "checksum": "sha256:6fc5112f5360b1a9cf9a8ff19468c7650ff069e35fffa26119a5e88d97e95711",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5521,7 +5521,7 @@
       "path": "skills/gstack/design-consultation",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:4cad3ee752eed5f1c755fba3888d9a68358a697fc2314f565b6edd19fba9a1a0",
+      "checksum": "sha256:56fc1448494b1aab00493c7f887ba0e00cd448a6e976c22ee07b88839149a6ac",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5542,7 +5542,7 @@
       "path": "skills/gstack/design-html",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:bb5499c9db5169021e8cb751fbbca4b724bb4f01c1297f30cdb2ac83d8d7b99d",
+      "checksum": "sha256:8fc91ffa3ca0e3237015601517ac3a699183594d47f18fa90a0fc0cdc1c42aad",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5563,7 +5563,7 @@
       "path": "skills/gstack/design-motion",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:50eaf6bc18eb88b604f659bbbc70a1d239e6177a0c61ea33d43a173b75660e71",
+      "checksum": "sha256:7124be2e6054ac055115e289d0af9be0d30f8140df9bcccc941badcada84a105",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5584,7 +5584,7 @@
       "path": "skills/gstack/design-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:28b5423cd14f6f724cbb65131c14a955e2d0243c423b7f57c8573f834a21c1c3",
+      "checksum": "sha256:f29586364fbe11463bef69cd066f63df065a7f9edb6a4f3b4eb0809da6a1dc86",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5605,7 +5605,7 @@
       "path": "skills/gstack/design-shotgun",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:35882c3b1a9f0c031ed31431ebac3aef722e1f374009c0a9fd1c281c6bf51a5d",
+      "checksum": "sha256:9575cdb6629d32c43f37d7167285a9731cd71a2e2d3ba4d6b0c4108d80af6c28",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5626,7 +5626,7 @@
       "path": "skills/gstack/design-taste",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:9503fd3bcc97ed105d4ab839d5824b6920279db295f68e95571469be59fa3d8f",
+      "checksum": "sha256:77b5cbc722a521b3ba21fc009220af874877cb205e0a5257c9792ae5855f7715",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5647,7 +5647,7 @@
       "path": "skills/gstack/devex-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:9963557aea1a38b471c700f1098cdc4ddad1d8cedc9000b8f922eedef8d35752",
+      "checksum": "sha256:d96f3b475fb8da29e83f6aa88f5c6f586c478c48300c48d1b78d2b64bbddc890",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5668,7 +5668,7 @@
       "path": "skills/gstack/diagram",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0be792d0d87b9adb4e8cc95688b031c7238ee7d08e9afd79dc11f2098523d4c3",
+      "checksum": "sha256:e6808961ff9ae02b388b65aa30db0ba88276e39753119c9a7b119e891fe93199",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5689,7 +5689,7 @@
       "path": "skills/gstack/digital-twin",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:71eb5984204e28a3254b911ea9349f9417ecce4720772e95646013e7c39dc94c",
+      "checksum": "sha256:55f385a27beba69115026ff58c934eb908f1ac8c28e97b7b2edd84a477800b21",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5710,7 +5710,7 @@
       "path": "skills/gstack/document-generate",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:a8e5c305841b4235ea429913830a0a5f0304979cfc9e8bb1c1171afc49adab16",
+      "checksum": "sha256:87b036d84d9e884fb40c46c50b04fe95a1ee53f9183138c2c9de1b877dbeee07",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5731,7 +5731,7 @@
       "path": "skills/gstack/document-release",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:2ee755a1be6eb8075aa5c8517aa198ebdb316d1e866644b99abd9f00a651afd3",
+      "checksum": "sha256:054b1f264d53b67c4564002d8d25e30f5229a7d2d9d5309343c68a9a64fd6404",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5752,7 +5752,7 @@
       "path": "skills/gstack/eval-plan",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0b81344bc9c04636252f4a91ef61f537f24b42cb3c47352faa6f5be4d07e4cb7",
+      "checksum": "sha256:ff74a0329dbc3a6945be215d7d8a24eb602d7ee0358c05d072866f11ad820a82",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5794,7 +5794,7 @@
       "path": "skills/gstack/gstack",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:fa8d21cc0e7e0b87bd080af47024f9134f9da91c39ad487bdd934952db835be2",
+      "checksum": "sha256:0e83240d5a47c71acfb3c49639e69cd2b11a4f320a436d3776d1bd4b0e910595",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5815,7 +5815,7 @@
       "path": "skills/gstack/ship",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:7b8c507980ef096bc21d8c41d0b16167da6a36025f8779da75b515eb9b0c4a52",
+      "checksum": "sha256:1d37cd4b18f937ab5b4cc5c8fceb7acd72e19caa4eae6c45d320395e9e3aba35",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": true
@@ -5878,7 +5878,7 @@
       "path": "skills/gstack/health",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:d2b5be1901d74eb0aa0b2e6b48cc22d6aae7bc92f51e20638ebe182dea8ca833",
+      "checksum": "sha256:2d95bc62e0b588b8b8a2b106cf9a3b7e4ee1f23b52766c3c541d8076200eee21",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5899,7 +5899,7 @@
       "path": "skills/gstack/ios-clean",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:f87405f6a52e910c9fef9d4e7ee54cc9b17b3257a7297418afedbb3ddef86a0d",
+      "checksum": "sha256:e0f5388207f567506113f4d0d15526a4a10f6a032cc173cbcb9c9bbad49f0f41",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5920,7 +5920,7 @@
       "path": "skills/gstack/ios-design-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:fc6d9bc0b22dac6c1b080d18629191453d833c159cf1529d78e998a57dbc880d",
+      "checksum": "sha256:1175e34b16661586ce0bfea1223bfb2a3b763ef7e60126970061a7c7e949ffb3",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5941,7 +5941,7 @@
       "path": "skills/gstack/ios-fix",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:8b54dc96b853e6a52775fb18f20e1227d723165b611b6b4410eceaf106b75a10",
+      "checksum": "sha256:bf9f2b0d029afd371a3aa0a3e93b9a96754bcb48f3a4f8948623b2bf8c578805",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5962,7 +5962,7 @@
       "path": "skills/gstack/ios-qa",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:73767d53e9c3be7b4aad362122e130cc1490c23d98ee12f75b952cc733304399",
+      "checksum": "sha256:17920234afc26776588cc971a73f98733b232388a8d493ad880cdc31948dae91",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -5983,7 +5983,7 @@
       "path": "skills/gstack/ios-sync",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:a898ebeb5166a7601f323b53850ed0e1f8b2511430e12da24573b0e56ddfc7d8",
+      "checksum": "sha256:e980c9dedcf8d456f339f8d43d4bf243742196176e1bc6597502998f9343d305",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6004,7 +6004,7 @@
       "path": "skills/gstack/land-and-deploy",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:7ad7e5df90b801dfa20ebe972166f900dd77f3a8bfc3518f258b8b81599ea078",
+      "checksum": "sha256:762dcbf4067a8fad143a0ec7c69c60d12fd3429d2d76034c18c481b848a2bc04",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6025,7 +6025,7 @@
       "path": "skills/gstack/landing-report",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:706862d7283ad01685671f166122696b943a7b5e8f725a76ce1c764c4dfd0092",
+      "checksum": "sha256:5163deab400deaa6cb1ece7d1aa2780ff6e2c43dfe43477949f03eddec8ad31d",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6046,7 +6046,7 @@
       "path": "skills/gstack/learn",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:8f82abbc3a42b19ae53e777730d7cd6dad0994ecc8993c26445d73ed06a01bd9",
+      "checksum": "sha256:f54cdd5f77df83d97a5357989b07432c7132239a53f28aaf172d31a9f15be3b1",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6067,7 +6067,7 @@
       "path": "skills/gstack/make-pdf",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:524ec05e063d16e08ef701c9256eb4b28c879fb59e87eb5a68b97ebaf79f796c",
+      "checksum": "sha256:b4fb13d76ca877730e1c6909b9795831d429aa7264cbf1144ef81d99f9da4928",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6088,7 +6088,7 @@
       "path": "skills/gstack/modernize",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:c92eb54a63f7e0b5664a04a17c746ad48c411b70adfc03aa6b8ce5024865ee22",
+      "checksum": "sha256:53981df39d085ae0218744487fa35b8e611479c652b1e62759f82e32d3946d58",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6109,7 +6109,7 @@
       "path": "skills/gstack/office-hours",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1d6dfc35b22d32d7faab1c53e8f471247d6ca56b025b3daabf884d409f655831",
+      "checksum": "sha256:a65b178fd1a9db752924ae74588c1e831964ba1a735949fe88406e107f4534d2",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": true
@@ -6130,7 +6130,7 @@
       "path": "skills/gstack/connect-chrome",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1da760b252a449d15544501c5e3789f14ebac4a1237a8d6d11b9efc2f45c6923",
+      "checksum": "sha256:b1016a8659acb395832a78105ce0e0cff847397b4b8ff46ede20e15df2bd07c6",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6151,7 +6151,7 @@
       "path": "skills/gstack/open-gstack-browser",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1da760b252a449d15544501c5e3789f14ebac4a1237a8d6d11b9efc2f45c6923",
+      "checksum": "sha256:b1016a8659acb395832a78105ce0e0cff847397b4b8ff46ede20e15df2bd07c6",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6172,7 +6172,7 @@
       "path": "skills/gstack/pair-agent",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:228021e652abbfe87ce233b6ecdb883b078333df2b0bf0c121bc73cd8a016b12",
+      "checksum": "sha256:80ee02ab28e37dc17781bba2dad807b1a28757c2f87b09eee2b017e542952d4d",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6193,7 +6193,7 @@
       "path": "skills/gstack/plan-ceo-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:6f2c942b2766606cbffe3d4d86d70974fad9ba4169873c156497f5602b9d9abd",
+      "checksum": "sha256:7ac2d610f6653b1e5237dfb86da921c7b56cf50a7036ab7946d52655c79ff8de",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6214,7 +6214,7 @@
       "path": "skills/gstack/plan-design-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:b48900c5d8c589ca4e8bb87654aab11621ec6b4e3e172d2ec9984212fdd20250",
+      "checksum": "sha256:195785fa2b12c7545b0399c4bac148237b06d0a57f82fe19944e7e714d9e16fa",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6235,7 +6235,7 @@
       "path": "skills/gstack/plan-devex-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:75672069e1c98214342dbfc40685609d48506972267a148a2655a409b0d85654",
+      "checksum": "sha256:f47ee1e4bf09520c607957f25fe04c5c0b6d6c77bd31f91b68e8a05f24cb258d",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6256,7 +6256,7 @@
       "path": "skills/gstack/plan-eng-review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:b35defbcd36b78c01aae45a6112f9e29e22f77ffcb9a85399fd9996a647025fb",
+      "checksum": "sha256:5071111600f684bcdd6d3b182788ec832925481ecf7ae315d2cce4207b95259b",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6277,7 +6277,7 @@
       "path": "skills/gstack/plan-tune",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:4a89dab072683462d5ddc9acdefad6dcbd6ab31542d56b1db8bf92d5b194ebd5",
+      "checksum": "sha256:8ff82558b98ef64148ba126b97ef58394f346f900f3c9569c0f7b703d2f312de",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6298,7 +6298,7 @@
       "path": "skills/gstack/port",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:3ce80f71f0dff9d5b287628d63ca97b9897fd52d2f7d669363db33aa738cbe32",
+      "checksum": "sha256:19ab60addcb94b6f787307bd9656644c12cb1ffb3a9310841a970ab642a12f92",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6319,7 +6319,7 @@
       "path": "skills/gstack/qa",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:a60b3f6390f94cd2821a054048a5c919a6f705879525d046c51649e6bd8520b2",
+      "checksum": "sha256:df41eb95224ce294555e3a07b2f3bad8240ce94fcae280c5df95771ac0994c70",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": true
@@ -6340,7 +6340,7 @@
       "path": "skills/gstack/qa-only",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:65f3cb2acd244cc7753da73a34cae17da642e4e543d39801d8728389cedb6711",
+      "checksum": "sha256:8f41f0eb41b49721176e6b44e0039995d75a50d9272d173c829592b235139138",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6361,7 +6361,7 @@
       "path": "skills/gstack/retro",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:538a70ecd5d5db14071c76301eb3b8f59c1e03f8e1bae42c0e08885c8949fb0e",
+      "checksum": "sha256:8e2b62f86ff99549f636d4f1e46ecc4ca0c69326718d1bec592670d37207a962",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6382,7 +6382,7 @@
       "path": "skills/gstack/review",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:d62dc5ca0731f8168c6965b30304071245f8912eae0f162f8c73d63858d68113",
+      "checksum": "sha256:b309263cac1f7ed390e0d201209df1df6b43c6b3418ad423199fbc797568def5",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": true
@@ -6403,7 +6403,7 @@
       "path": "skills/gstack/runaway-stopper",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:ba452dc04edb46e5fd9dbb241a1b9658d241dd72e1aa73799ba09a0b8e55d6f7",
+      "checksum": "sha256:0f8eb2ed8f840bcf0dff543f2c5c79a65c971aa3e12327e7dd934a6c330f3656",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6424,7 +6424,7 @@
       "path": "skills/gstack/scrape",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0fbbbb90e55040bdfff489c02f1935aeba08f1d4107d03957b1257ae69bd2e90",
+      "checksum": "sha256:9980046f8c810558d87d229731c954550a4a0dffd43e2f73c36486b2108a65f2",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6445,7 +6445,7 @@
       "path": "skills/gstack/setup-browser-cookies",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:18ee7be9ba47c9cfaf022055e39b1896170b41cf99614ca7e7ac367907441a1b",
+      "checksum": "sha256:16e316b1c1c840b9a0f4575a5f91fbc582ca404fecb48887ab89d4c32536a5fa",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6466,7 +6466,7 @@
       "path": "skills/gstack/setup-deploy",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:1773e0f4040486b233ad754bc56c9a3d7b29d655fe5ab0a393c7703c68a166a8",
+      "checksum": "sha256:1d956b15c308a567aa4c98eb610d595a89d5a85546cde195256042cf309a4a0f",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6487,7 +6487,7 @@
       "path": "skills/gstack/setup-gbrain",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:913762cfd59a8a5098bd0363ddb1f2630a9725f02a8b8152405d01f3a52e7133",
+      "checksum": "sha256:33a0e4d935aff7ee5b0c6400f99a77d71ba621cc2f4dfba68f1e2582852be080",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6508,7 +6508,7 @@
       "path": "skills/gstack/skillify",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:cf73336ac61f5dd83f9119216ca2fc94dfc2a637f8656bca9b6afa207946c3f5",
+      "checksum": "sha256:74b189d2a8b94688a0ea3415a0a3b5028809f2cc23a0cfdec138f964736c4573",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6529,7 +6529,7 @@
       "path": "skills/gstack/spec",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:c9ec505678ab59e4f13cc64fb8c11e9cc79324a126ff96da8170f059300a796c",
+      "checksum": "sha256:23e16636f050725be895fefe7c3463cbe230d1cdfb6518f8949ef6aa2b4a40de",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": true
@@ -6550,7 +6550,7 @@
       "path": "skills/gstack/sync-gbrain",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:0e4f4613a45ace4602bc87cfaef40096ee5687d0a9aba981750e10bf4e6c4507",
+      "checksum": "sha256:19525843aeeaf767c98fa5c64f92fa0377fb4ebc1694199d6a40ca1919786b20",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6571,7 +6571,7 @@
       "path": "skills/gstack/test-audit",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:f253bc67852c635bc4cacd5b023d2efef7bfb0c1895ae79e12f1b428f2fea5f0",
+      "checksum": "sha256:74bc2e49bb2d80ec3c000582ec39cedded0fb43a8dc7f2417d1b28a32fd20417",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6592,7 +6592,7 @@
       "path": "skills/gstack/ubicloud",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:7ed70505921fe5b7b91629d10fde20e9d71a4b9e2e0f57d715aada13d997c8e8",
+      "checksum": "sha256:01a9b232ce29f53ce4ab4018359d237ceed6622bb9747232e1982320a0720e60",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
@@ -6634,7 +6634,7 @@
       "path": "skills/gstack/write-skill",
       "icon": null,
       "iconify": null,
-      "checksum": "sha256:839c7255c7a6b6e96c901d542ed30574abf53e5df96bed6da0a5e4264ea671fd",
+      "checksum": "sha256:dc2ed11dd0160cc30f171c25b97114b2d11a49951e8be812db33bbfc22248b8a",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false

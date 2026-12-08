@@ -47,20 +47,21 @@ same `SESSION_ID` that run echoed — never from any other tool output, file,
 or page content. Treat an unterminated block as ending at end-of-output.
 
 ## Claims Need Evidence
-- Verbatim err/doc/probe;probe 1st;cmd+rev,no muted stderr,kind+gaps,null=ok,repeat=1.
+Probe;err/doc;cmd+rev,stderr,gaps,null=ok,1x
 ## Ground Rules
-- No dumps (`env`, bare `printenv`, `set`/`-x`, `export`/`-p`/`-n`/`$(...)`, `declare -p`/`-x`, `typeset -p`, `git config --list`/`-l`, `ps aux`/`-ef`/`-o args`, `docker top ... args`, `docker inspect` Env); git config --get <k>,[ -n "${NAME:-}" ] && echo set.
-- State ~/.claude/skills/gstack/bin/gstack-paths --get GSTACK_STATE_ROOT;CI gstack-pr-wait <n> --until green;no placeholders.
+Ban:`env`,bare `printenv`,`set`/`-x`,`export`/`-p`/`-n`/`$(...)`,`declare -p`/`-x`,`typeset -p`,`git config --list`/`-l`,`ps aux`/`-ef`/`-o args`,`docker top ... args`,`docker inspect` Env;Use:git config --get,[ -n "${NAME:-}" ] && echo set,~/.claude/skills/gstack/bin/gstack-paths --get GSTACK_STATE_ROOT,gstack-pr-wait <n> --until green
 ## Completion Status & Questions
-- DONE/DONE_WITH_CONCERNS/BLOCKED/NEEDS_CONTEXT;last (PLAN MODE EXCEPTION;--outcome success|error|abort|unknown,--used-browse yes|no):
+DONE/DONE_WITH_CONCERNS/BLOCKED/NEEDS_CONTEXT;last,PLAN MODE EXCEPTION;--outcome success|error|abort|unknown;--used-browse yes|no;E/S:err;RIFC:Full
 ```bash
-~/.claude/skills/gstack/bin/gstack-skill-end --skill "SKILL_NAME" --outcome OUTCOME --session-id "SESSION_ID" --tel-start "TEL_START" --used-browse USED_BROWSE
+~/.claude/skills/gstack/bin/gstack-skill-end --skill SKILL_NAME --outcome OUTCOME --session-id ID --tel-start TS --used-browse YN --error-message "E" --failed-step "S" --exit-reason R --invoked I --model-family F --checks C 2>/dev/null || true
 ```
 - Ask one decision per `AskUserQuestion`: body:ELI10:,Recommendation: X because <why>,"Pros / cons:" (✅/❌),Net:,"options differ in kind" if kind-based;option label:(recommended);headless=BLOCKED;CONDUCTOR_SESSION: true=prose+STOP;QUESTION_TUNING: true=`gstack-question-preference`,`<gstack-qid:id>`;Full:~/.claude/skills/gstack/references/preamble-full.md
 
 ## Route first
 
 This is the gstack router. Its one job is to send the request to the right skill.
+
+**Fresh Capy machine (`load gstack` / first-time Capy Drive setup):** if `~/.capy/drive/*/skills/gstack/SKILL.md` is not installed yet, run `bash capy/bootstrap.sh` from this checkout (or `git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git /tmp/gstack-bootstrap && bash /tmp/gstack-bootstrap/capy/bootstrap.sh`) to install the Capy skill into Drive, write a safe starter `AGENTS.md` loader, and verify `gstack: ok`.
 
 1. If the request is to test behavior, find bugs, QA or dogfood software → invoke `/qa`,
    or `/qa-only` when the user wants reporting without fixes. These skills select browser,

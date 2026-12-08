@@ -24,6 +24,42 @@ env:
   - GSKILLS_MODELS_FILE
   - OPENAI_API_KEY
   - XAI_API_KEY
+credentials:
+  - provider: google_gemini
+    kind: api_key
+    scopes:
+      - models:invoke
+    mutating: false
+    offline_capable: false
+    via: direct
+    env_fallback: GEMINI_API_KEY
+  - provider: anthropic
+    kind: api_key
+    scopes:
+      - models:invoke
+    mutating: false
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback: ANTHROPIC_API_KEY
+  - provider: openai
+    kind: api_key
+    scopes:
+      - models:invoke
+    mutating: false
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback: OPENAI_API_KEY
+  - provider: xai
+    kind: api_key
+    scopes:
+      - models:invoke
+    mutating: false
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback: XAI_API_KEY
 ---
 
 # Web screenshot: capture, check, retake
@@ -97,3 +133,8 @@ Give the image with: source URL, capture time, viewport, method, score and any
 limitation. If the page asked for a login, payment or a human check, stop and
 say so; capture only what anyone can see. Posting the image anywhere public is
 the user's call: ask first.
+
+## Hardening notes
+
+- **Added flags:** `scripts/capture.mjs` and `scripts/check.mjs` support `--model`, `--attempt`, `--no-overwrite`, `--no-sandbox` (only when explicitly required by container environment), and `--help`.
+- **SSRF and retake bounds:** Blocks private, loopback, and link-local URLs and credential-bearing URLs, enforces a maximum of three graded retake attempts, avoids overwriting existing captures when `--no-overwrite` is passed, and returns the sanitized URL, viewport, and legibility score.

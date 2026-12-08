@@ -1,34 +1,34 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-07T17:57:08.876923+00:00",
+  "generated": "2026-12-08T17:29:10.304194+00:00",
   "total_skills": 600,
   "sources": [
     {
       "name": "gstack",
       "repo": "https://github.com/garrytan/gstack.git",
-      "commit": "197eb19851a7ecd5a0b52e323210c2f8920214b5",
+      "commit": "3957300e2f27c608dc3f51d233b5295a365067b7",
       "skills_added": 63,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-07T17:56:51.892181+00:00"
+      "synced_at": "2026-12-08T17:28:53.225097+00:00"
     },
     {
       "name": "gbrain",
       "repo": "https://github.com/garrytan/gbrain.git",
-      "commit": "34860c80a308bc9c6d9a8a5c55cff3fed34eee46",
+      "commit": "fc230935d6c07712f6d236e37d4236230dbe9fea",
       "skills_added": 76,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-07T17:57:04.936871+00:00"
+      "synced_at": "2026-12-08T17:29:04.950876+00:00"
     },
     {
       "name": "gskills",
       "repo": "https://github.com/garrytan/gskills.git",
-      "commit": "022b1588c939ebb9486ab4aa81383edaf5083f64",
+      "commit": "b5e50c12eac11803b27c93cabb306a2f110e0273",
       "skills_added": 129,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-07T17:57:06.142106+00:00"
+      "synced_at": "2026-12-08T17:29:06.403587+00:00"
     },
     {
       "name": "cog",
@@ -37,7 +37,7 @@
       "skills_added": 49,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-07T17:57:06.856779+00:00"
+      "synced_at": "2026-12-08T17:29:07.510989+00:00"
     },
     {
       "name": "hermes",
@@ -46,7 +46,7 @@
       "skills_added": 283,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-07T17:57:08.478977+00:00"
+      "synced_at": "2026-12-08T17:29:09.572275+00:00"
     }
   ]
 }

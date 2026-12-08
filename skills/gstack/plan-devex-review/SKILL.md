@@ -22,7 +22,7 @@ triggers:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `61e2cb24e415` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/plan-devex-review/sections/preamble.md` in full before the command below.
+This skill follows gstack shared preamble `e9d45b034bd7` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/plan-devex-review/sections/preamble.md` in full before the command below.
 
 !`~/.claude/skills/gstack/bin/gstack-skill-load preamble ~/.claude/skills/gstack/plan-devex-review/sections/preamble.md`
 
@@ -285,14 +285,14 @@ product/persona question only when explicitly settled in this review.
 
 ## Auto-Detect Product Type + Applicability Gate
 
-Before proceeding, read the plan and infer the developer product type from content:
+Infer the developer product type from the plan:
 
-- Mentions API endpoints, REST, GraphQL, gRPC, webhooks → **API/Service**
-- Mentions CLI commands, flags, arguments, terminal → **CLI Tool**
-- Mentions npm install, import, require, library, package → **Library/SDK**
-- Mentions deploy, hosting, infrastructure, provisioning → **Platform**
-- Mentions docs, guides, tutorials, examples → **Documentation**
-- Mentions SKILL.md, skill template, Claude Code, AI agent, MCP → **Claude Code Skill**
+- API endpoints, REST, GraphQL, gRPC, webhooks → **API/Service**
+- CLI commands, flags, arguments, terminal → **CLI Tool**
+- npm install, import, require, library, package → **Library/SDK**
+- deploy, hosting, infrastructure, provisioning → **Platform**
+- docs, guides, tutorials, examples → **Documentation**
+- SKILL.md, skill template, Claude Code, AI agent, MCP → **Claude Code Skill**
 
 If NONE of the above: the plan has no developer-facing surface. Tell the user:
 "This plan doesn't appear to have developer-facing surfaces. /plan-devex-review
@@ -300,14 +300,15 @@ reviews plans for APIs, CLIs, SDKs, libraries, platforms, and docs. Consider
 /plan-eng-review or /plan-design-review instead." Exit gracefully.
 
 If detected: State your classification and ask for confirmation. Do not ask from
-scratch. "I'm reading this as a CLI Tool plan. Correct?"
+scratch. In the `because` clause, name the concrete developer surface in the
+plan and what review focus this type applies that the nearest alternative type
+would miss; never restate the category label alone.
 
 **STOP. Ask for product-type confirmation before deeper branch research.**
 After the answer, carry the confirmed type into Step 0A; do not treat an
 unanswered guess as persona approval.
 
-A product can be multiple types. Identify the primary type for the initial assessment.
-Note the product type; it influences which persona options are offered in Step 0A.
+Pick one primary type if multiple apply; it sets Step 0A's persona options.
 
 ---
 ## Section index — Read each section when its situation applies

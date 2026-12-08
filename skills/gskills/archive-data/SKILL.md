@@ -33,6 +33,68 @@ env:
   - RESTIC_CACHE_DIR
   - AWS_SHARED_CREDENTIALS_FILE
   - GOOGLE_APPLICATION_CREDENTIALS
+  - GSKILLS_ARCHIVE_STAGE_DIR
+credentials:
+  - provider: restic
+    kind: api_key
+    scopes:
+      - backup:rw
+    mutating: true
+    offline_capable: false
+    via: direct
+    env_fallback:
+      - RESTIC_PASSWORD_FILE
+      - RESTIC_PASSWORD
+      - RESTIC_PASSWORD_COMMAND
+  - provider: aws_s3_access_key
+    kind: api_key
+    scopes:
+      - storage:rw
+    mutating: true
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback:
+      - AWS_SHARED_CREDENTIALS_FILE
+      - AWS_ACCESS_KEY_ID
+  - provider: aws_s3_secret_key
+    kind: api_key
+    scopes:
+      - storage:rw
+    mutating: true
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback:
+      - AWS_SHARED_CREDENTIALS_FILE
+      - AWS_SECRET_ACCESS_KEY
+  - provider: gcs
+    kind: api_key
+    scopes:
+      - storage:rw
+    mutating: true
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback: GOOGLE_APPLICATION_CREDENTIALS
+  - provider: backblaze_b2_id
+    kind: api_key
+    scopes:
+      - storage:rw
+    mutating: true
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback: B2_ACCOUNT_ID
+  - provider: backblaze_b2_key
+    kind: api_key
+    scopes:
+      - storage:rw
+    mutating: true
+    offline_capable: false
+    optional: true
+    via: direct
+    env_fallback: B2_ACCOUNT_KEY
 ---
 
 # Archive data
@@ -146,3 +208,9 @@ Snapshot: <snapshot id> in <repository kind>; verified by a full test restore of
 Local copy: kept | removed (freed <size>)
 Bring it back: restore-data, "<alias>"
 ```
+
+## Hardening notes
+
+- **Added flags and env:** `--stage-dir <path>` (or `GSKILLS_ARCHIVE_STAGE_DIR`) selects the verification restore staging folder; staging must never overlap the source path, the target repository, or any protected path.
+- **Refusal and safety guards:** `scripts/archive.mjs` rejects symlinks or realpath escapes into protected system or credential folders, checks free disk space before full test restore, verifies every entry (mode bits, symlinks, checksums, and manifest JSONL append) before reporting proof, and never deletes the source without a separate explicit user confirmation after proof succeeds.
+- **Recovery:** If a test restore fails partway, leave the local source untouched, remove only the temporary staging folder, and report the failing entry and restic exit code.
