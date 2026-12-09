@@ -1,43 +1,43 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-08T17:29:10.304194+00:00",
-  "total_skills": 600,
+  "generated": "2026-12-09T19:45:33.443507+00:00",
+  "total_skills": 605,
   "sources": [
     {
       "name": "gstack",
       "repo": "https://github.com/garrytan/gstack.git",
-      "commit": "3957300e2f27c608dc3f51d233b5295a365067b7",
+      "commit": "dd3ba3d131a3b1d0481a00968963d0cdc07cd40f",
       "skills_added": 63,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-08T17:28:53.225097+00:00"
+      "synced_at": "2026-12-09T19:45:12.109909+00:00"
     },
     {
       "name": "gbrain",
       "repo": "https://github.com/garrytan/gbrain.git",
-      "commit": "fc230935d6c07712f6d236e37d4236230dbe9fea",
+      "commit": "ad47a64a50a6eebc2030f42d9c6c850cef043458",
       "skills_added": 76,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-08T17:29:04.950876+00:00"
+      "synced_at": "2026-12-09T19:45:28.382305+00:00"
     },
     {
       "name": "gskills",
       "repo": "https://github.com/garrytan/gskills.git",
-      "commit": "b5e50c12eac11803b27c93cabb306a2f110e0273",
-      "skills_added": 129,
+      "commit": "b787b24bb3a294c114b1d2ebee23ef926192e671",
+      "skills_added": 134,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-08T17:29:06.403587+00:00"
+      "synced_at": "2026-12-09T19:45:30.001162+00:00"
     },
     {
       "name": "cog",
       "repo": "https://github.com/huytieu/COG-second-brain.git",
-      "commit": "4c9320544113a2b50413c624e7ae3eccd0bd656b",
+      "commit": "01a27f5352ffa9434a6c8b5293e0fa57f783700a",
       "skills_added": 49,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-08T17:29:07.510989+00:00"
+      "synced_at": "2026-12-09T19:45:31.499364+00:00"
     },
     {
       "name": "hermes",
@@ -46,7 +46,7 @@
       "skills_added": 283,
       "skills_removed": 0,
       "removed_names": [],
-      "synced_at": "2026-12-08T17:29:09.572275+00:00"
+      "synced_at": "2026-12-09T19:45:32.976501+00:00"
     }
   ]
 }
