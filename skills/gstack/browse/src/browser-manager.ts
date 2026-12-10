@@ -60,6 +60,24 @@ export function headlessGpuArgs(platform: string, env: NodeJS.ProcessEnv): strin
 }
 
 /**
+ * Silent-by-default audio for automated headless browser runs: Chromium can
+ * still open host audio streams in headless mode unless `--mute-audio` is
+ * passed, causing unattended QA and visual checks to play sound on host
+ * speakers. Set `GSTACK_BROWSE_AUDIO=1` (or `true`/`on`) to opt out when
+ * explicitly testing audio playback. Deliberately NOT in
+ * `buildGStackLaunchArgs`: interactive headed / GStack Browser sessions keep
+ * audio enabled.
+ */
+export function headlessAudioEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  const v = (env.GSTACK_BROWSE_AUDIO || '').trim().toLowerCase();
+  return v === '1' || v === 'true' || v === 'on';
+}
+
+export function headlessAudioArgs(env: NodeJS.ProcessEnv = process.env): string[] {
+  return headlessAudioEnabled(env) ? [] : ['--mute-audio'];
+}
+
+/**
  * Detect whether GSTACK_CHROMIUM_PATH points at a custom Chromium build that
  * already bakes the gstack extension in as a component extension (e.g.,
  * GStack Browser.app / GBrowser). Passing --load-extension against such a
@@ -580,8 +598,11 @@ export class BrowserManager {
       path.resolve(__dirname, '..', '..', 'extension'),
       // Global gstack install
       path.join(process.env.HOME || '', '.claude', 'skills', 'gstack', 'extension'),
-      // Git repo root (detected via BROWSE_STATE_FILE location)
+      // Git repo root (detected via BROWSE_PROJECT_DIR or BROWSE_STATE_FILE location)
       (() => {
+        if (process.env.BROWSE_PROJECT_DIR) {
+          return path.join(process.env.BROWSE_PROJECT_DIR, '.claude', 'skills', 'gstack', 'extension');
+        }
         const stateFile = process.env.BROWSE_STATE_FILE || '';
         if (stateFile) {
           const repoRoot = path.resolve(path.dirname(stateFile), '..');
@@ -696,6 +717,9 @@ export class BrowserManager {
 
     // #2709: headless-only GPU flags; headed/GBrowser sessions keep the GPU.
     launchArgs.push(...headlessGpuArgs(process.platform, process.env));
+    // Keep automated headless runs silent by default (GSTACK_BROWSE_AUDIO=1 opts out).
+    const audioEnabled = headlessAudioEnabled(process.env);
+    launchArgs.push(...headlessAudioArgs(process.env));
 
     const contextOptions: BrowserContextOptions = {
       viewport: { width: this.currentViewport.width, height: this.currentViewport.height },
@@ -760,6 +784,9 @@ export class BrowserManager {
       // namespaces that aren't available.
       chromiumSandbox: shouldEnableChromiumSandbox(),
       ...(launchArgs.length > 0 ? { args: launchArgs } : {}),
+      // Playwright injects --mute-audio into its headless defaults, so opt-in
+      // playback must filter it out in addition to omitting gstack's own flag.
+      ...(audioEnabled ? { ignoreDefaultArgs: ['--mute-audio'] } : {}),
       ...(executablePath ? { executablePath } : {}),
       ...(this.proxyConfig ? { proxy: this.proxyConfig } : {}),
     }), { usesCustomExecutable: Boolean(executablePath) }).catch(nameCustomChromium).catch(explainSandboxFailure);
