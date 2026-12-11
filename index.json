@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-10T21:41:29.199585+00:00",
-  "count": 640,
+  "generated": "2026-12-11T20:58:31.518536+00:00",
+  "count": 641,
   "entries": [
     {
       "id": "auto-research",
@@ -15970,6 +15970,31 @@
       "icon": null,
       "iconify": null,
       "checksum": "sha256:c2b310ab578da57b5e7f9c48c491b546b6c23877339eaa843aa03f55300ac659",
+      "compatibility": null,
+      "acceptsFunding": false,
+      "curated": false
+    },
+    {
+      "id": "company-brain",
+      "type": "skill",
+      "category": "xplorion",
+      "name": "company-brain",
+      "version": "0.1.0",
+      "description": "Read from and write to the company brain (gbrain) over MCP. Use before answering any question about the company, its people, projects, clients, decisions or history, and whenever the user asks you to remember, save or correct something. Works with only the gbrain MCP tools; no gbrain command-line tool needed.",
+      "tags": [],
+      "author": "XPLORION",
+      "source_author": null,
+      "license": null,
+      "source": null,
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "path": "skills/xplorion/company-brain",
+      "icon": null,
+      "iconify": null,
+      "checksum": "sha256:782c5dd931e3bf234f7fc85ecd56dc51d199c46cc2551ed78741220c38c7b9ff",
       "compatibility": null,
       "acceptsFunding": false,
       "curated": false
