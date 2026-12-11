@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1",
-  "generated": "2026-12-10T21:41:29.199585+00:00",
+  "generated": "2026-12-11T20:58:31.518536+00:00",
   "types": [
     {
       "type": "skill",
-      "count": 640,
+      "count": 641,
       "categories": [
         {
           "name": "cog",
@@ -25,6 +25,10 @@
         {
           "name": "hermes",
           "count": 283
+        },
+        {
+          "name": "xplorion",
+          "count": 1
         }
       ]
     }
